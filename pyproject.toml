@@ -19,6 +19,8 @@ dependencies = [
     "wandb>=0.25",
     "ty>=0.0.26",
     "ruff>=0.15.8",
+    "ray>=2.55.0",
+    "optuna>=4.8.0",
 ]
 
 [build-system]
@@ -37,6 +39,9 @@ python-preference = "managed"
 log_cli = true
 log_cli_level = "WARNING"
 addopts = "-s"
+filterwarnings = [
+    "ignore::FutureWarning:ray._private.worker",
+]
 
 [tool.ruff]
 line-length = 120
